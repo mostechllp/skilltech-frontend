@@ -26,10 +26,171 @@ function resolveMapEmbedSrc(embedInput?: string, address?: string, countryCode?:
   return DEFAULT_MAP_EMBED_URL;
 }
 
+type OfficeHours = {
+  timeLabel: string;
+  daysRange: string;
+  timeRange: string;
+  closedDay: string;
+};
+
+type GlobalOfficeMeta = {
+  tabLabel: string;
+  subtitle: string;
+  officeTitle: string;
+  mapImage: string;
+  gccCode?: string;
+  hours: OfficeHours;
+};
+
+const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> = [
+  {
+    match: "china",
+    meta: {
+      tabLabel: "China",
+      subtitle: "Manufacturing & Sourcing Hub",
+      officeTitle: "Ningbo Office",
+      mapImage: "/images/maps/china.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
+    },
+  },
+  {
+    match: "united kingdom",
+    meta: {
+      tabLabel: "UK",
+      subtitle: "European Regional Office",
+      officeTitle: "Northampton Office",
+      mapImage: "/images/maps/uk.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "10:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
+    },
+  },
+  {
+    match: "india",
+    meta: {
+      tabLabel: "India",
+      subtitle: "South Asia Regional Operations Hub",
+      officeTitle: "Kerala Regional Office",
+      mapImage: "/images/maps/india.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
+    },
+  },
+  {
+    match: "uzbekistan",
+    meta: {
+      tabLabel: "Uzbekistan",
+      subtitle: "Central Asia Regional Office",
+      officeTitle: "Tashkent Office",
+      mapImage: "/images/maps/uzbekistan.webp",
+      hours: {
+        timeLabel: "UAE time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 09:30 PM",
+        closedDay: "Sunday: Closed",
+      },
+    },
+  },
+  {
+    match: "oman",
+    meta: {
+      tabLabel: "Oman",
+      subtitle: "Oman Regional Operations Hub",
+      officeTitle: "Muscat Office",
+      mapImage: "/images/maps/oman.webp",
+      gccCode: "om",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "09:00 AM - 10:00 PM",
+        closedDay: "Friday: Closed",
+      },
+    },
+  },
+  {
+    match: "bahrain",
+    meta: {
+      tabLabel: "Bahrain",
+      subtitle: "Bahrain Regional Operations Hub",
+      officeTitle: "Manama Office",
+      mapImage: "/images/maps/bahrain.webp",
+      gccCode: "bh",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "09:00 AM - 10:00 PM",
+        closedDay: "Friday: Closed",
+      },
+    },
+  },
+  {
+    match: "saudi",
+    meta: {
+      tabLabel: "Saudi Arabia",
+      subtitle: "KSA Regional Operations Hub",
+      officeTitle: "Riyadh Showroom & Office",
+      mapImage: "/images/maps/saudi-arabia.webp",
+      gccCode: "sa",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "08:00 AM - 06:00 PM",
+        closedDay: "Friday: Closed",
+      },
+    },
+  },
+  {
+    match: "qatar",
+    meta: {
+      tabLabel: "Qatar",
+      subtitle: "Qatar Regional Operations Hub",
+      officeTitle: "Doha Showroom & Office",
+      mapImage: "/images/maps/qatar.webp",
+      gccCode: "qa",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "08:00 AM - 08:00 PM",
+        closedDay: "Friday: Closed",
+      },
+    },
+  },
+];
+
+function getGlobalOfficeMeta(countryName: string): GlobalOfficeMeta {
+  const lower = (countryName || "").toLowerCase();
+  const found = GLOBAL_OFFICE_META_LIST.find((item) => lower.includes(item.match));
+  if (found) return found.meta;
+  return {
+    tabLabel: countryName,
+    subtitle: "Regional Office",
+    officeTitle: `${countryName} Office`,
+    mapImage: "",
+    hours: {
+      timeLabel: "Local time",
+      daysRange: "Monday - Saturday",
+      timeRange: "09:00 AM - 06:00 PM",
+      closedDay: "Sunday: Closed",
+    },
+  };
+}
+
 export default function ContactClient() {
   const router = useRouter();
   const { language, t } = useLanguage();
-  const { country } = useCountry();
+  const { country, countryCode, countries } = useCountry();
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -47,6 +208,7 @@ export default function ContactClient() {
 
   const [isCaptchaVerified, setIsCaptchaVerified] = useState(false);
   const [locations, setLocations] = useState<any[]>([]);
+  const [selectedLocationId, setSelectedLocationId] = useState<number | null>(null);
   const [branchLocations, setBranchLocations] = useState<any[]>([]);
   const [isCaptcha, setIsCaptcha] = useState(false);
 
@@ -65,6 +227,18 @@ export default function ContactClient() {
     }
     loadData();
   }, []);
+
+  useEffect(() => {
+    if (!locations || locations.length === 0) return;
+    const gccMatched = locations.find(
+      (loc) => getGlobalOfficeMeta(loc.country).gccCode === countryCode
+    );
+    if (gccMatched) {
+      setSelectedLocationId(gccMatched.id);
+    } else if (!selectedLocationId || !locations.some((loc) => loc.id === selectedLocationId)) {
+      setSelectedLocationId(locations[0].id);
+    }
+  }, [locations, countryCode]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | { target: { name: string; value: string } },
@@ -322,78 +496,207 @@ export default function ContactClient() {
       </section>
 
       {/* Global Locations Section */}
-      {locations?.length > 0 && (
-        <section className="global-locations">
-          <div className="container">
-            <button className="explore-btn-nocursor">
-              <span className="arrow-circle">
-                <i className="fas fa-play"></i>
-              </span>
-              {t("More Directions")}
-            </button>
-            <h2 className="section-title text-left mb-3">
-              {t("Global Offices of Skill Tech")}
-            </h2>
-            <div className="row g-4">
-              {locations.map((loc) => (
-                <div key={loc.id} className="col-lg-3 col-md-6 col-6">
-                  <div className="location-card h-100">
-                    <div className="location-info">
-                      <h3>
-                        {language === "ar" && loc.country_ar
-                          ? loc.country_ar
-                          : language === "hi"
-                          ? (loc.country_hi || t(loc.country))
-                          : language === "es"
-                          ? ((loc as any).country_es || t(loc.country))
-                          : language === "pt"
-                          ? ((loc as any).country_pt || t(loc.country))
-                          : language === "fr"
-                          ? ((loc as any).country_fr || t(loc.country))
-                          : language === "ru"
-                          ? ((loc as any).country_ru || t(loc.country))
-                          : loc.country}
-                      </h3>
-                      <p
-                        className="location-address"
-                        title={
-                          language === "ar" && loc.address_ar
-                            ? loc.address_ar
-                            : language === "hi"
-                            ? (loc.address_hi || t(loc.address))
-                            : language === "es"
-                            ? ((loc as any).address_es || t(loc.address))
-                            : language === "pt"
-                            ? ((loc as any).address_pt || t(loc.address))
-                            : language === "fr"
-                            ? ((loc as any).address_fr || t(loc.address))
-                            : language === "ru"
-                            ? ((loc as any).address_ru || t(loc.address))
-                            : loc.address
-                        }
-                      >
-                        {language === "ar" && loc.address_ar
-                          ? loc.address_ar
-                          : language === "hi"
-                          ? (loc.address_hi || t(loc.address))
-                          : language === "es"
-                          ? ((loc as any).address_es || t(loc.address))
-                          : loc.address}
-                      </p>
+      {locations?.length > 0 && (() => {
+        const activeLoc =
+          locations.find((loc) => loc.id === selectedLocationId) || locations[0];
+        const activeMeta = getGlobalOfficeMeta(activeLoc.country);
+        const gccCountryMatch = activeMeta.gccCode
+          ? countries.find((c) => c.code === activeMeta.gccCode)
+          : undefined;
+        const officePhone = activeLoc.phone || gccCountryMatch?.phone || "";
 
-                      <p className="location-email" title={loc.email}>
-                        <strong>{t("Email: ")}</strong>
-                        <br /> {loc.email}
-                      </p>
+        const getLocalizedField = (loc: any, field: "country" | "address") => {
+          const base = loc[field] || "";
+          if (field === "address") {
+            // Keep address in original English across all languages (including Russian)
+            return base;
+          }
+          if (language === "ar") return loc[`${field}_ar`] || base;
+          if (language === "hi") return loc[`${field}_hi`] || t(base);
+          if (language === "es") return loc[`${field}_es`] || t(base);
+          if (language === "pt") return loc[`${field}_pt`] || t(base);
+          if (language === "fr") return loc[`${field}_fr`] || t(base);
+          if (language === "ru") return loc[`${field}_ru`] || t(base);
+          return base;
+        };
+
+        const activeCountryTitle = getLocalizedField(activeLoc, "country");
+        const activeAddress = getLocalizedField(activeLoc, "address");
+
+        return (
+          <section className="global-locations">
+            <div className="container">
+              <div className="global-offices-header">
+                <button className="explore-btn-nocursor">
+                  <span className="arrow-circle">
+                    <i className="fas fa-play"></i>
+                  </span>
+                  {t("More Directions")}
+                </button>
+                <h2 className="section-title text-left mb-3">
+                  {t("Global Offices of Skill Tech")}
+                </h2>
+              </div>
+
+              {/* Country Pill Tabs */}
+              <div className="global-offices-tabs-wrap">
+                <div className="global-offices-tabs" role="tablist" aria-label="Global Offices">
+                  {locations.map((loc) => {
+                    const meta = getGlobalOfficeMeta(loc.country);
+                    const isActive = loc.id === activeLoc.id;
+                    return (
+                      <button
+                        key={loc.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`global-office-tab ${isActive ? "active" : ""}`}
+                        onClick={() => setSelectedLocationId(loc.id)}
+                      >
+                        {t(meta.tabLabel)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Main Office Showcase Card */}
+              <div className="global-office-showcase">
+                <div className="global-office-showcase-head">
+                  <div>
+                    <h3 className="global-office-country-title">{activeCountryTitle}</h3>
+                    <p className="global-office-country-subtitle">
+                      {t(activeMeta.subtitle)}
+                    </p>
+                  </div>
+                  {activeLoc.map_link && (
+                    <a
+                      href={activeLoc.map_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="global-office-directions-btn"
+                    >
+                      <i className="fas fa-directions"></i>
+                      <span>{t("Get Directions")}</span>
+                    </a>
+                  )}
+                </div>
+
+                <div className="global-office-grid">
+                  {/* Left: 3D Country Map */}
+                  <div className="global-office-map-panel">
+                    {activeMeta.mapImage ? (
+                      <img
+                        src={activeMeta.mapImage}
+                        alt={`${activeCountryTitle} 3D Map`}
+                        className="global-office-map-img"
+                      />
+                    ) : activeLoc.map_iframe ? (
+                      <div
+                        className="global-office-map-iframe"
+                        dangerouslySetInnerHTML={{ __html: activeLoc.map_iframe }}
+                      />
+                    ) : null}
+                  </div>
+
+                  {/* Right: Office Details + Business Hours */}
+                  <div className="global-office-details-col">
+                    <div className="global-office-info-card">
+                      <h4 className="global-office-title">
+                        {t(activeMeta.officeTitle)}
+                      </h4>
+
+                      <div className="global-office-meta-list">
+                        <div className="global-office-meta-item">
+                          <span className="global-office-icon">
+                            <i className="fas fa-map-marker-alt"></i>
+                          </span>
+                          <span className="global-office-text">{activeAddress}</span>
+                        </div>
+
+                        {officePhone && (
+                          <div className="global-office-meta-item">
+                            <span className="global-office-icon">
+                              <i className="fas fa-phone-alt"></i>
+                            </span>
+                            <a
+                              href={`tel:${officePhone.replace(/[^+\d]/g, "")}`}
+                              className="global-office-link"
+                              dir="ltr"
+                            >
+                              {officePhone}
+                            </a>
+                          </div>
+                        )}
+
+                        {activeLoc.email && (
+                          <div className="global-office-meta-item">
+                            <span className="global-office-icon">
+                              <i className="far fa-envelope"></i>
+                            </span>
+                            <a
+                              href={`mailto:${activeLoc.email}`}
+                              className="global-office-link"
+                            >
+                              {activeLoc.email}
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="global-office-hours-card">
+                      <div className="global-office-hours-head">
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                          <i className="far fa-clock"></i>
+                          <span>{t("BUSINESS HOURS")}</span>
+                        </div>
+                        {activeMeta.hours.timeLabel && (
+                          <span
+                            className="global-office-timezone-pill"
+                            style={{
+                              fontSize: "11.5px",
+                              fontWeight: "600",
+                              background: "rgba(255, 255, 255, 0.16)",
+                              padding: "2px 8px",
+                              borderRadius: "999px",
+                              color: "#dbe6ff",
+                            }}
+                          >
+                            {t(activeMeta.hours.timeLabel)}
+                          </span>
+                        )}
+                      </div>
+                      <div className="global-office-hours-body">
+                        <p className="global-office-hours-days">
+                          {t(activeMeta.hours.daysRange)}
+                        </p>
+                        <p className="global-office-hours-time" dir="ltr">
+                          {activeMeta.hours.timeRange}
+                        </p>
+                        <p className="global-office-hours-closed">
+                          {(() => {
+                            const [dayPart, statusPart] = activeMeta.hours.closedDay.split(":");
+                            return (
+                              <>
+                                {t(dayPart.trim())}: <span>{t(statusPart ? statusPart.trim() : "Closed")}</span>
+                              </>
+                            );
+                          })()}
+                        </p>
+                        <div className="global-office-support-badge">
+                          <span className="support-dot"></span>
+                          <span>{t("24 × 7 Support")}</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              ))}
-              {locations.length === 0 && <p>{t("Loading locations...")}</p>}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
     </>
   );
 }
