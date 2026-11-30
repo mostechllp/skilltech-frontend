@@ -26,12 +26,20 @@ function resolveMapEmbedSrc(embedInput?: string, address?: string, countryCode?:
   return DEFAULT_MAP_EMBED_URL;
 }
 
+type OfficeHours = {
+  timeLabel: string;
+  daysRange: string;
+  timeRange: string;
+  closedDay: string;
+};
+
 type GlobalOfficeMeta = {
   tabLabel: string;
   subtitle: string;
   officeTitle: string;
   mapImage: string;
   gccCode?: string;
+  hours: OfficeHours;
 };
 
 const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> = [
@@ -42,6 +50,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       subtitle: "Manufacturing & Sourcing Hub",
       officeTitle: "Ningbo Office",
       mapImage: "/images/maps/china.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
     },
   },
   {
@@ -51,6 +65,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       subtitle: "European Regional Office",
       officeTitle: "Northampton Office",
       mapImage: "/images/maps/uk.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "10:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
     },
   },
   {
@@ -60,6 +80,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       subtitle: "South Asia Regional Operations Hub",
       officeTitle: "Kerala Regional Office",
       mapImage: "/images/maps/india.webp",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 06:00 PM",
+        closedDay: "Sunday: Closed",
+      },
     },
   },
   {
@@ -69,6 +95,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       subtitle: "Central Asia Regional Office",
       officeTitle: "Tashkent Office",
       mapImage: "/images/maps/uzbekistan.webp",
+      hours: {
+        timeLabel: "UAE time",
+        daysRange: "Monday - Saturday",
+        timeRange: "09:00 AM - 09:30 PM",
+        closedDay: "Sunday: Closed",
+      },
     },
   },
   {
@@ -79,6 +111,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       officeTitle: "Muscat Office",
       mapImage: "/images/maps/oman.webp",
       gccCode: "om",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "09:00 AM - 10:00 PM",
+        closedDay: "Friday: Closed",
+      },
     },
   },
   {
@@ -89,6 +127,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       officeTitle: "Manama Office",
       mapImage: "/images/maps/bahrain.webp",
       gccCode: "bh",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "09:00 AM - 10:00 PM",
+        closedDay: "Friday: Closed",
+      },
     },
   },
   {
@@ -99,6 +143,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       officeTitle: "Riyadh Showroom & Office",
       mapImage: "/images/maps/saudi-arabia.webp",
       gccCode: "sa",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "08:00 AM - 06:00 PM",
+        closedDay: "Friday: Closed",
+      },
     },
   },
   {
@@ -109,6 +159,12 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       officeTitle: "Doha Showroom & Office",
       mapImage: "/images/maps/qatar.webp",
       gccCode: "qa",
+      hours: {
+        timeLabel: "Local time",
+        daysRange: "Saturday - Thursday",
+        timeRange: "08:00 AM - 08:00 PM",
+        closedDay: "Friday: Closed",
+      },
     },
   },
 ];
@@ -122,6 +178,12 @@ function getGlobalOfficeMeta(countryName: string): GlobalOfficeMeta {
     subtitle: "Regional Office",
     officeTitle: `${countryName} Office`,
     mapImage: "",
+    hours: {
+      timeLabel: "Local time",
+      daysRange: "Monday - Saturday",
+      timeRange: "09:00 AM - 06:00 PM",
+      closedDay: "Sunday: Closed",
+    },
   };
 }
 
@@ -585,18 +647,42 @@ export default function ContactClient() {
 
                     <div className="global-office-hours-card">
                       <div className="global-office-hours-head">
-                        <i className="far fa-clock"></i>
-                        <span>{t("BUSINESS HOURS")}</span>
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                          <i className="far fa-clock"></i>
+                          <span>{t("BUSINESS HOURS")}</span>
+                        </div>
+                        {activeMeta.hours.timeLabel && (
+                          <span
+                            className="global-office-timezone-pill"
+                            style={{
+                              fontSize: "11.5px",
+                              fontWeight: "600",
+                              background: "rgba(255, 255, 255, 0.16)",
+                              padding: "2px 8px",
+                              borderRadius: "999px",
+                              color: "#dbe6ff",
+                            }}
+                          >
+                            {t(activeMeta.hours.timeLabel)}
+                          </span>
+                        )}
                       </div>
                       <div className="global-office-hours-body">
                         <p className="global-office-hours-days">
-                          {t("Monday - Saturday")}
+                          {t(activeMeta.hours.daysRange)}
                         </p>
                         <p className="global-office-hours-time" dir="ltr">
-                          09:00 AM - 06:00 PM
+                          {activeMeta.hours.timeRange}
                         </p>
                         <p className="global-office-hours-closed">
-                          {t("Sunday")}: <span>{t("Closed")}</span>
+                          {(() => {
+                            const [dayPart, statusPart] = activeMeta.hours.closedDay.split(":");
+                            return (
+                              <>
+                                {t(dayPart.trim())}: <span>{t(statusPart ? statusPart.trim() : "Closed")}</span>
+                              </>
+                            );
+                          })()}
                         </p>
                         <div className="global-office-support-badge">
                           <span className="support-dot"></span>
