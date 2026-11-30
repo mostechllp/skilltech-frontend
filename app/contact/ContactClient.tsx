@@ -5,11 +5,31 @@ import { useRouter } from "next/navigation";
 import { submitContactForm, fetchGlobalLocations, fetchBranchLocations } from "@/lib/api";
 import Captcha from "@/components/Captcha";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useCountry } from "@/lib/CountryContext";
 import PhoneInput from "@/components/PhoneInput";
+
+const DEFAULT_MAP_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.925180959023!2d55.3063243!3d25.2731022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f434c000c7b25%3A0xb8e31f115675e985!2sSkill%20Mount%20Electronics%20Trading%20LLC%20-%20Skill%20Tech!5e0!3m2!1sen!2sae!4v1710000000000";
+
+function resolveMapEmbedSrc(embedInput?: string, address?: string, countryCode?: string): string {
+  if (embedInput && embedInput.trim()) {
+    const trimmed = embedInput.trim();
+    const iframeMatch = trimmed.match(/src=["']([^"']+)["']/i);
+    const extracted = iframeMatch ? iframeMatch[1].trim() : trimmed;
+    if (extracted.startsWith("https://") || extracted.startsWith("http://")) {
+      return extracted;
+    }
+  }
+  if (address && address.trim() && countryCode !== "ae") {
+    return `https://maps.google.com/maps?q=${encodeURIComponent(address.trim())}&output=embed`;
+  }
+  return DEFAULT_MAP_EMBED_URL;
+}
 
 export default function ContactClient() {
   const router = useRouter();
   const { language, t } = useLanguage();
+  const { country } = useCountry();
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -199,7 +219,8 @@ export default function ContactClient() {
             <div className="col-lg-6 col-md-12 mb-4">
               <div className="map-box1 h-100">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.925180959023!2d55.3063243!3d25.2731022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f434c000c7b25%3A0xb8e31f115675e985!2sSkill%20Mount%20Electronics%20Trading%20LLC%20-%20Skill%20Tech!5e0!3m2!1sen!2sae!4v1710000000000"
+                  key={country.code}
+                  src={resolveMapEmbedSrc(country.google_map_embed_url, country.address, country.code)}
                   allowFullScreen={true}
                   loading="lazy"
                   title={t("Skill Tech Location Map")}

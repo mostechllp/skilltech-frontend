@@ -22,6 +22,7 @@ export interface CountryConfig {
   address?: string;
   address_ar?: string;
   google_map_link?: string;
+  google_map_embed_url?: string;
   whatsapp?: string;
   ctaLink?: string;
 }
@@ -132,6 +133,7 @@ export const CountryProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 address: remote.address !== undefined && remote.address !== null ? remote.address : gcc.address,
                 address_ar: remote.address_ar !== undefined && remote.address_ar !== null ? remote.address_ar : gcc.address_ar,
                 google_map_link: remote.google_map_link !== undefined && remote.google_map_link !== null ? remote.google_map_link : gcc.google_map_link,
+                google_map_embed_url: remote.google_map_embed_url !== undefined && remote.google_map_embed_url !== null ? remote.google_map_embed_url : gcc.google_map_embed_url,
               };
             })
           );

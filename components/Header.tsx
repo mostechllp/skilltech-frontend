@@ -895,6 +895,10 @@ function SearchPopup({
                           ? (product.short_description_es || product.title_es || t(product.title || product.short_description || ""))
                           : language === "pt"
                           ? (product.short_description_pt || product.title_pt || t(product.title || product.short_description || ""))
+                          : language === "fr"
+                          ? (product.short_description_fr || product.title_fr || t(product.title || product.short_description || ""))
+                          : language === "ru"
+                          ? (product.short_description_ru || product.title_ru || t(product.title || product.short_description || ""))
                           : (product.short_description || product.title)}
                       </p>
                     </div>
