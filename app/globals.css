@@ -9102,3 +9102,326 @@ button[type="submit"].read-more-btn:active {
   color: #64748b;
   margin-bottom: 8px;
 }
+
+/* ===== Global Offices Tabbed Showcase (SkillTech Theme) ===== */
+.global-offices-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 28px;
+}
+
+.global-offices-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid #e4e9f5;
+  box-shadow: 0 8px 24px rgba(51, 81, 163, 0.08);
+  max-width: 100%;
+}
+
+.global-office-tab {
+  border: none;
+  background: transparent;
+  color: #3351a3;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.global-office-tab:hover {
+  background: #eef2fb;
+  color: #e5097f;
+}
+
+.global-office-tab.active {
+  background: #3351a3;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(51, 81, 163, 0.3);
+}
+
+.global-office-showcase {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #e6ebf5;
+  box-shadow: 0 12px 35px rgba(51, 81, 163, 0.08);
+  padding: 28px 30px;
+}
+
+.global-office-showcase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #edf1f8;
+}
+
+.global-office-country-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #3351a3;
+  margin: 0 0 4px;
+}
+
+.global-office-country-subtitle {
+  font-size: 14.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.global-office-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3351a3;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #d5dff4;
+  transition: all 0.2s ease;
+}
+
+.global-office-directions-btn i {
+  color: #e5097f;
+  transition: color 0.2s ease;
+}
+
+.global-office-directions-btn:hover {
+  background: #e5097f;
+  border-color: #e5097f;
+  color: #ffffff;
+}
+
+.global-office-directions-btn:hover i {
+  color: #ffffff;
+}
+
+.global-office-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.global-office-map-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f4;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(51, 81, 163, 0.04);
+}
+
+.global-office-map-img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  max-height: 310px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(27, 49, 112, 0.14));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.global-office-map-panel:hover {
+  border-color: #cbd8f0;
+}
+
+.global-office-map-panel:hover .global-office-map-img {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 20px 28px rgba(27, 49, 112, 0.18));
+}
+
+.global-office-map-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+.global-office-map-iframe iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.global-office-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.global-office-info-card {
+  background: #ffffff;
+  border: 1px solid #e4e9f5;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(27, 49, 112, 0.04);
+}
+
+.global-office-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3351a3;
+  margin: 0 0 14px;
+}
+
+.global-office-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.global-office-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.global-office-icon {
+  color: #e5097f;
+  font-size: 15px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+
+.global-office-text {
+  white-space: pre-line;
+}
+
+.global-office-link {
+  color: #3351a3;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.global-office-link:hover {
+  color: #e5097f;
+  text-decoration: underline;
+}
+
+.global-office-hours-card {
+  background: linear-gradient(135deg, #27408b 0%, #3351a3 100%);
+  border-radius: 16px;
+  padding: 22px;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(51, 81, 163, 0.24);
+}
+
+.global-office-hours-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0e9ff;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.global-office-hours-days {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.global-office-hours-time {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #c7d9ff;
+  margin: 0 0 10px;
+}
+
+.global-office-hours-closed {
+  font-size: 14px;
+  color: #f1f5f9;
+  margin: 0 0 14px;
+}
+
+.global-office-hours-closed span {
+  color: #ff85c0;
+  font-weight: 600;
+}
+
+.global-office-support-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.global-office-support-badge .support-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5097f;
+  box-shadow: 0 0 0 3px rgba(229, 9, 127, 0.28);
+}
+
+@media (max-width: 991px) {
+  .global-office-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .global-office-showcase {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .global-offices-tabs {
+    border-radius: 16px;
+    padding: 6px;
+  }
+
+  .global-office-tab {
+    font-size: 13px;
+    padding: 7px 13px;
+  }
+
+  .global-office-country-title {
+    font-size: 21px;
+  }
+
+  .global-office-map-panel {
+    min-height: 240px;
+    padding: 12px;
+  }
+}
