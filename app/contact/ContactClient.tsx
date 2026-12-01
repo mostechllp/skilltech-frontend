@@ -33,13 +33,20 @@ type OfficeHours = {
   closedDay: string;
 };
 
-type GlobalOfficeMeta = {
+export type DaySchedule = {
+  day: string;
+  time: string;
+  isClosed?: boolean;
+};
+
+export type GlobalOfficeMeta = {
   tabLabel: string;
   subtitle: string;
   officeTitle: string;
   mapImage: string;
   gccCode?: string;
   hours: OfficeHours;
+  dailySchedule: DaySchedule[];
 };
 
 const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> = [
@@ -56,6 +63,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "09:00 AM - 06:00 PM",
         closedDay: "Sunday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "9:00 AM to 6:00 PM" },
+        { day: "Tuesday", time: "9:00 AM to 6:00 PM" },
+        { day: "Wednesday", time: "9:00 AM to 6:00 PM" },
+        { day: "Thursday", time: "9:00 AM to 6:00 PM" },
+        { day: "Friday", time: "9:00 AM to 6:00 PM" },
+        { day: "Saturday", time: "9:00 AM to 6:00 PM" },
+        { day: "Sunday", time: "Closed", isClosed: true },
+      ],
     },
   },
   {
@@ -66,11 +82,20 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
       officeTitle: "Northampton Office",
       mapImage: "/images/maps/uk.webp",
       hours: {
-        timeLabel: "Local time",
+        timeLabel: "Branch schedule · Local time",
         daysRange: "Monday - Saturday",
         timeRange: "10:00 AM - 06:00 PM",
         closedDay: "Sunday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "10:00 AM to 6:00 PM" },
+        { day: "Tuesday", time: "10:00 AM to 6:00 PM" },
+        { day: "Wednesday", time: "10:00 AM to 6:00 PM" },
+        { day: "Thursday", time: "10:00 AM to 6:00 PM" },
+        { day: "Friday", time: "10:00 AM to 6:00 PM" },
+        { day: "Saturday", time: "10:00 AM to 6:00 PM" },
+        { day: "Sunday", time: "Closed", isClosed: true },
+      ],
     },
   },
   {
@@ -86,6 +111,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "09:00 AM - 06:00 PM",
         closedDay: "Sunday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "9:00 AM to 6:00 PM" },
+        { day: "Tuesday", time: "9:00 AM to 6:00 PM" },
+        { day: "Wednesday", time: "9:00 AM to 6:00 PM" },
+        { day: "Thursday", time: "9:00 AM to 6:00 PM" },
+        { day: "Friday", time: "9:00 AM to 6:00 PM" },
+        { day: "Saturday", time: "9:00 AM to 6:00 PM" },
+        { day: "Sunday", time: "Closed", isClosed: true },
+      ],
     },
   },
   {
@@ -101,6 +135,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "09:00 AM - 09:30 PM",
         closedDay: "Sunday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "9:00 AM to 9:30 PM" },
+        { day: "Tuesday", time: "9:00 AM to 9:30 PM" },
+        { day: "Wednesday", time: "9:00 AM to 9:30 PM" },
+        { day: "Thursday", time: "9:00 AM to 9:30 PM" },
+        { day: "Friday", time: "9:00 AM to 9:30 PM" },
+        { day: "Saturday", time: "9:00 AM to 9:30 PM" },
+        { day: "Sunday", time: "Closed", isClosed: true },
+      ],
     },
   },
   {
@@ -117,6 +160,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "09:00 AM - 10:00 PM",
         closedDay: "Friday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "9:00 AM to 10:00 PM" },
+        { day: "Tuesday", time: "9:00 AM to 10:00 PM" },
+        { day: "Wednesday", time: "9:00 AM to 10:00 PM" },
+        { day: "Thursday", time: "9:00 AM to 10:00 PM" },
+        { day: "Friday", time: "Closed", isClosed: true },
+        { day: "Saturday", time: "9:00 AM to 10:00 PM" },
+        { day: "Sunday", time: "9:00 AM to 10:00 PM" },
+      ],
     },
   },
   {
@@ -133,6 +185,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "09:00 AM - 10:00 PM",
         closedDay: "Friday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "9:00 AM to 10:00 PM" },
+        { day: "Tuesday", time: "9:00 AM to 10:00 PM" },
+        { day: "Wednesday", time: "9:00 AM to 10:00 PM" },
+        { day: "Thursday", time: "9:00 AM to 10:00 PM" },
+        { day: "Friday", time: "Closed", isClosed: true },
+        { day: "Saturday", time: "9:00 AM to 10:00 PM" },
+        { day: "Sunday", time: "9:00 AM to 10:00 PM" },
+      ],
     },
   },
   {
@@ -149,6 +210,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "08:00 AM - 06:00 PM",
         closedDay: "Friday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "8:00 AM to 6:00 PM" },
+        { day: "Tuesday", time: "8:00 AM to 6:00 PM" },
+        { day: "Wednesday", time: "8:00 AM to 6:00 PM" },
+        { day: "Thursday", time: "8:00 AM to 6:00 PM" },
+        { day: "Friday", time: "Closed", isClosed: true },
+        { day: "Saturday", time: "8:00 AM to 6:00 PM" },
+        { day: "Sunday", time: "8:00 AM to 6:00 PM" },
+      ],
     },
   },
   {
@@ -165,6 +235,15 @@ const GLOBAL_OFFICE_META_LIST: Array<{ match: string; meta: GlobalOfficeMeta }> 
         timeRange: "08:00 AM - 08:00 PM",
         closedDay: "Friday: Closed",
       },
+      dailySchedule: [
+        { day: "Monday", time: "8:00 AM to 8:00 PM" },
+        { day: "Tuesday", time: "8:00 AM to 8:00 PM" },
+        { day: "Wednesday", time: "8:00 AM to 8:00 PM" },
+        { day: "Thursday", time: "8:00 AM to 8:00 PM" },
+        { day: "Friday", time: "Closed", isClosed: true },
+        { day: "Saturday", time: "8:00 AM to 8:00 PM" },
+        { day: "Sunday", time: "8:00 AM to 8:00 PM" },
+      ],
     },
   },
 ];
@@ -184,6 +263,15 @@ function getGlobalOfficeMeta(countryName: string): GlobalOfficeMeta {
       timeRange: "09:00 AM - 06:00 PM",
       closedDay: "Sunday: Closed",
     },
+    dailySchedule: [
+      { day: "Monday", time: "9:00 AM to 6:00 PM" },
+      { day: "Tuesday", time: "9:00 AM to 6:00 PM" },
+      { day: "Wednesday", time: "9:00 AM to 6:00 PM" },
+      { day: "Thursday", time: "9:00 AM to 6:00 PM" },
+      { day: "Friday", time: "9:00 AM to 6:00 PM" },
+      { day: "Saturday", time: "9:00 AM to 6:00 PM" },
+      { day: "Sunday", time: "Closed", isClosed: true },
+    ],
   };
 }
 
@@ -652,38 +740,34 @@ export default function ContactClient() {
                           <span>{t("BUSINESS HOURS")}</span>
                         </div>
                         {activeMeta.hours.timeLabel && (
-                          <span
-                            className="global-office-timezone-pill"
-                            style={{
-                              fontSize: "11.5px",
-                              fontWeight: "600",
-                              background: "rgba(255, 255, 255, 0.16)",
-                              padding: "2px 8px",
-                              borderRadius: "999px",
-                              color: "#dbe6ff",
-                            }}
-                          >
+                          <span className="global-office-timezone-pill">
                             {t(activeMeta.hours.timeLabel)}
                           </span>
                         )}
                       </div>
-                      <div className="global-office-hours-body">
-                        <p className="global-office-hours-days">
-                          {t(activeMeta.hours.daysRange)}
-                        </p>
-                        <p className="global-office-hours-time" dir="ltr">
-                          {activeMeta.hours.timeRange}
-                        </p>
-                        <p className="global-office-hours-closed">
-                          {(() => {
-                            const [dayPart, statusPart] = activeMeta.hours.closedDay.split(":");
-                            return (
-                              <>
-                                {t(dayPart.trim())}: <span>{t(statusPart ? statusPart.trim() : "Closed")}</span>
-                              </>
-                            );
-                          })()}
-                        </p>
+
+                      <div className="global-office-schedule-list">
+                        {activeMeta.dailySchedule.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className={`global-office-schedule-row ${item.isClosed ? "is-closed" : ""}`}
+                          >
+                            <span className="schedule-day">{t(item.day)}</span>
+                            <span
+                              className="schedule-time"
+                              dir={item.isClosed ? undefined : "ltr"}
+                            >
+                              {item.isClosed ? (
+                                <span className="closed-badge">{t("Closed")}</span>
+                              ) : (
+                                item.time
+                              )}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="global-office-hours-footer">
                         <div className="global-office-support-badge">
                           <span className="support-dot"></span>
                           <span>{t("24 × 7 Support")}</span>

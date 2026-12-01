@@ -9200,7 +9200,7 @@ button[type="submit"].read-more-btn:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 330px;
+  min-height: 400px;
   overflow: hidden;
   position: relative;
   box-shadow: 0 4px 16px rgba(51, 81, 163, 0.04);
@@ -9208,9 +9208,9 @@ button[type="submit"].read-more-btn:active {
 
 .global-office-map-img {
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
   height: auto;
-  max-height: 310px;
+  max-height: 360px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 16px 24px rgba(27, 49, 112, 0.14));
@@ -9305,13 +9305,14 @@ button[type="submit"].read-more-btn:active {
 .global-office-hours-card {
   background: linear-gradient(135deg, #27408b 0%, #3351a3 100%);
   border-radius: 16px;
-  padding: 22px;
+  padding: 20px 22px;
   color: #ffffff;
   box-shadow: 0 10px 26px rgba(51, 81, 163, 0.24);
 }
 
 .global-office-hours-head {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
@@ -9320,33 +9321,68 @@ button[type="submit"].read-more-btn:active {
   text-transform: uppercase;
   color: #e0e9ff;
   padding-bottom: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.global-office-hours-days {
-  font-size: 15px;
+.global-office-timezone-pill {
+  font-size: 11.5px;
   font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #dbe6ff;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.global-office-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.global-office-schedule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.global-office-schedule-row:last-child {
+  border-bottom: none;
+}
+
+.global-office-schedule-row .schedule-day {
+  color: #dbe6ff;
+  font-weight: 500;
+}
+
+.global-office-schedule-row .schedule-time {
   color: #ffffff;
-  margin: 0 0 4px;
-}
-
-.global-office-hours-time {
-  font-size: 14.5px;
   font-weight: 600;
-  color: #c7d9ff;
-  margin: 0 0 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
 }
 
-.global-office-hours-closed {
-  font-size: 14px;
-  color: #f1f5f9;
-  margin: 0 0 14px;
+.global-office-schedule-row.is-closed .closed-badge {
+  color: #ff7aa7;
+  font-weight: 700;
+  background: rgba(255, 122, 167, 0.18);
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 12px;
 }
 
-.global-office-hours-closed span {
-  color: #ff85c0;
-  font-weight: 600;
+.global-office-hours-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .global-office-support-badge {
