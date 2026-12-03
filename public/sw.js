@@ -1,6 +1,5 @@
-const CACHE_NAME = "skilltech-cache-v1";
+const CACHE_NAME = "skilltech-cache-v2";
 const ASSETS_TO_CACHE = [
-  "/",
   "/favicon.png",
   "/icon-192.png",
   "/icon-512.png",
@@ -31,7 +30,14 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Use a Network-First strategy (fallback to cache if offline)
+  // Never serve stale cached HTML documents or Next.js chunk scripts
+  if (
+    event.request.mode === "navigate" ||
+    event.request.url.includes("/_next/")
+  ) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request).catch(() => {
       return caches.match(event.request);
