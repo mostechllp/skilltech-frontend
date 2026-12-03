@@ -9436,3 +9436,156 @@ button[type="submit"].read-more-btn:active {
     padding: 12px;
   }
 }
+
+/* ===== About Us: 3D Presence World Map (SkillTech Theme) ===== */
+.info-image.presence-map-wrap {
+  flex: 1.25;
+  max-width: 650px;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  border: 1.5px solid #e2e8f5;
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 14px 36px rgba(51, 81, 163, 0.1);
+  text-align: center;
+  overflow: hidden;
+}
+
+.presence-map-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presence-map-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1438 / 789;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #eef2fb;
+  overflow: hidden;
+}
+
+.info-image .presence-map-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+}
+
+.presence-map-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.presence-country-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.presence-country-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #dce4f5;
+  background: #ffffff;
+  color: #3351a3;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(51, 81, 163, 0.05);
+}
+
+.presence-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5097f;
+  flex-shrink: 0;
+}
+
+.presence-country-pill.is-hub {
+  background: #3351a3;
+  border-color: #3351a3;
+  color: #ffffff;
+}
+
+.presence-country-pill.is-hub .presence-pill-dot {
+  background: #ff6bb5;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.presence-country-pill:hover,
+.presence-country-pill.is-active {
+  background: #e5097f;
+  border-color: #e5097f;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(229, 9, 127, 0.25);
+}
+
+.presence-country-pill:hover .presence-pill-dot,
+.presence-country-pill.is-active .presence-pill-dot {
+  background: #ffffff;
+}
+
+@keyframes presenceDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.presence-arc-flow {
+  animation: presenceDashFlow 2.2s linear infinite;
+}
+
+@keyframes presenceHubPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.12;
+  }
+}
+
+.presence-hub-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: presenceHubPulse 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 991px) {
+  .info-image.presence-map-wrap {
+    max-width: 100%;
+    flex: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .info-image.presence-map-wrap {
+    width: calc(100% + 24px);
+    max-width: calc(100% + 24px);
+    margin-inline: -12px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .presence-map-inner {
+    border: none;
+    transform: scale(1.04);
+    transform-origin: center;
+  }
+}
