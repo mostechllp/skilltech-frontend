@@ -1,4 +1,4 @@
-const CACHE_NAME = "skilltech-cache-v2";
+const CACHE_NAME = "skilltech-cache-v3";
 const ASSETS_TO_CACHE = [
   "/favicon.png",
   "/icon-192.png",
@@ -30,17 +30,20 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Never serve stale cached HTML documents or Next.js chunk scripts
+  // Never intercept page navigations, Next.js chunks, or non-GET requests
   if (
+    event.request.method !== "GET" ||
     event.request.mode === "navigate" ||
-    event.request.url.includes("/_next/")
+    event.request.url.includes("/_next/") ||
+    event.request.url.includes("/api/")
   ) {
     return;
   }
 
   event.respondWith(
-    fetch(event.request).catch(() => {
-      return caches.match(event.request);
+    fetch(event.request).catch(async () => {
+      const cached = await caches.match(event.request);
+      return cached || Response.error();
     })
   );
 });
