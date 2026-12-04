@@ -1054,11 +1054,32 @@ const rightCategories = categories ? categories.slice(8) : [];
                     <option value="">{t("Select Time Slot")}</option>
                     {serviceOptions?.available_times &&
                       serviceOptions.available_times.length > 0 &&
-                      serviceOptions.available_times.map((item: any) => (
-                        <option key={item.id} value={item.time_slot}>
-                          {language === "ar" && item.time_slot_ar ? item.time_slot_ar : (language === "hi" && item.time_slot_hi ? item.time_slot_hi : (language === "es" && item.time_slot_es ? item.time_slot_es : (language === "pt" && item.time_slot_pt ? item.time_slot_pt : t(item.time_slot))))}
-                        </option>
-                      ))}
+                      serviceOptions.available_times.map((item: any) => {
+                        const localizedSlot =
+                          language === "ar"
+                            ? item.time_slot_ar
+                            : language === "hi"
+                            ? item.time_slot_hi
+                            : language === "es"
+                            ? item.time_slot_es
+                            : language === "pt"
+                            ? item.time_slot_pt
+                            : language === "fr"
+                            ? (item as any).time_slot_fr
+                            : language === "ru"
+                            ? (item as any).time_slot_ru
+                            : item.time_slot;
+                        const displaySlot =
+                          (language === "hi" || language === "es" || language === "pt" || language === "fr" || language === "ru") &&
+                          (!localizedSlot || localizedSlot.trim() === (item.time_slot || "").trim())
+                            ? t(item.time_slot)
+                            : localizedSlot || item.time_slot;
+                        return (
+                          <option key={item.id} value={item.time_slot}>
+                            {displaySlot}
+                          </option>
+                        );
+                      })}
                   </select>
                 </div>
                 <div className="col-md-6 form-div col-mobile-12">
