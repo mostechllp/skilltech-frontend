@@ -59,8 +59,7 @@ const REVIEWS: ReviewItem[] = [
 ];
 
 export default function CustomerReviews({ reviewsUrl = "https://www.google.com/search?q=Skill+Mount+Electronics+Trading+LLC+Reviews" }: { reviewsUrl?: string }) {
-  const { t, language } = useLanguage();
-  const keepOriginalReview = language === "en" || language === "ar";
+  const { t } = useLanguage();
 
   return (
     <section className="customer-reviews-section" style={{ padding: "70px 0", background: "#f8fafc" }}>
@@ -172,7 +171,7 @@ export default function CustomerReviews({ reviewsUrl = "https://www.google.com/s
                         {review.name}
                       </h4>
                       <span style={{ fontSize: "12px", color: "#94a3b8" }}>
-                        {keepOriginalReview ? review.badge : t(review.badge)}
+                        {review.badge}
                       </span>
                     </div>
                   </div>
@@ -207,7 +206,7 @@ export default function CustomerReviews({ reviewsUrl = "https://www.google.com/s
                     margin: 0,
                   }}
                 >
-                  &ldquo;{keepOriginalReview ? review.text : t(review.text)}&rdquo;
+                  "{review.text}"
                 </p>
               </div>
             </div>
