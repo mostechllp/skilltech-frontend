@@ -26,6 +26,19 @@ function resolveMapEmbedSrc(embedInput?: string, address?: string, countryCode?:
   return DEFAULT_MAP_EMBED_URL;
 }
 
+function getGlobalOfficeVisual(countryName: string): { flag: string; image?: string } {
+  const lower = (countryName || "").toLowerCase();
+  if (lower.includes("oman")) return { flag: "/images/flags/om.svg", image: "/images/offices/oman.jpg" };
+  if (lower.includes("bahrain")) return { flag: "/images/flags/bh.svg", image: "/images/offices/bahrain.jpg" };
+  if (lower.includes("qatar")) return { flag: "/images/flags/qa.svg", image: "/images/offices/qatar.jpg" };
+  if (lower.includes("saudi")) return { flag: "/images/flags/sa.svg", image: "/images/offices/saudi-arabia.jpg" };
+  if (lower.includes("india")) return { flag: "/images/flags/in.svg", image: "/images/offices/india.jpg" };
+  if (lower.includes("united kingdom") || lower === "uk") return { flag: "/images/flags/gb.svg", image: "/images/offices/uk.jpg" };
+  if (lower.includes("china")) return { flag: "/images/flags/cn.svg", image: "/images/offices/china.jpg" };
+  if (lower.includes("uzbekistan")) return { flag: "/images/flags/uz.svg", image: "/images/offices/uzbekistan.jpg" };
+  return { flag: "/images/flags/ae.svg" };
+}
+
 export default function ContactClient() {
   const router = useRouter();
   const { language, t } = useLanguage();
@@ -331,64 +344,76 @@ export default function ContactClient() {
               </span>
               {t("More Directions")}
             </button>
-            <h2 className="section-title text-left mb-3">
+            <h2 className="section-title text-left mb-4">
               {t("Global Offices of Skill Tech")}
             </h2>
-            <div className="row g-4">
-              {locations.map((loc) => (
-                <div key={loc.id} className="col-lg-3 col-md-6 col-6">
-                  <div className="location-card h-100">
-                    <div className="location-info">
-                      <h3>
-                        {language === "ar" && loc.country_ar
-                          ? loc.country_ar
-                          : language === "hi"
-                          ? (loc.country_hi || t(loc.country))
-                          : language === "es"
-                          ? ((loc as any).country_es || t(loc.country))
-                          : language === "pt"
-                          ? ((loc as any).country_pt || t(loc.country))
-                          : language === "fr"
-                          ? ((loc as any).country_fr || t(loc.country))
-                          : language === "ru"
-                          ? ((loc as any).country_ru || t(loc.country))
-                          : loc.country}
-                      </h3>
-                      <p
-                        className="location-address"
-                        title={
-                          language === "ar" && loc.address_ar
-                            ? loc.address_ar
-                            : language === "hi"
-                            ? (loc.address_hi || t(loc.address))
-                            : language === "es"
-                            ? ((loc as any).address_es || t(loc.address))
-                            : language === "pt"
-                            ? ((loc as any).address_pt || t(loc.address))
-                            : language === "fr"
-                            ? ((loc as any).address_fr || t(loc.address))
-                            : language === "ru"
-                            ? ((loc as any).address_ru || t(loc.address))
-                            : loc.address
-                        }
-                      >
+            <div className="global-offices-stack">
+              {locations.map((loc) => {
+                const visual = getGlobalOfficeVisual(loc.country);
+                const localizedCountry =
+                  language === "ar" && loc.country_ar
+                    ? loc.country_ar
+                    : language === "hi"
+                    ? loc.country_hi || t(loc.country)
+                    : language === "es"
+                    ? (loc as any).country_es || t(loc.country)
+                    : language === "pt"
+                    ? (loc as any).country_pt || t(loc.country)
+                    : language === "fr"
+                    ? (loc as any).country_fr || t(loc.country)
+                    : loc.country;
+
+                return (
+                  <div key={loc.id} className="global-office-row-card">
+                    <div className="global-office-row-left">
+                      <div className="global-office-row-heading">
+                        <img
+                          src={visual.flag}
+                          alt={`${loc.country} flag`}
+                          className="global-office-flag"
+                        />
+                        <h3>{localizedCountry}</h3>
+                      </div>
+
+                      <p className="global-office-row-address">
                         {language === "ar" && loc.address_ar
                           ? loc.address_ar
                           : language === "hi"
-                          ? (loc.address_hi || t(loc.address))
+                          ? loc.address_hi || t(loc.address)
                           : language === "es"
-                          ? ((loc as any).address_es || t(loc.address))
+                          ? (loc as any).address_es || t(loc.address)
                           : loc.address}
                       </p>
 
-                      <p className="location-email" title={loc.email}>
-                        <strong>{t("Email: ")}</strong>
-                        <br /> {loc.email}
-                      </p>
+                      {loc.email && (
+                        <a
+                          href={`mailto:${loc.email}`}
+                          className="global-office-row-email"
+                        >
+                          {loc.email}
+                        </a>
+                      )}
                     </div>
+
+                    {visual.image ? (
+                      <div className="global-office-row-media">
+                        <img
+                          src={visual.image}
+                          alt={`${loc.country} Office`}
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="global-office-row-media global-office-row-placeholder"
+                        aria-hidden="true"
+                      >
+                        <i className="fas fa-building"></i>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
               {locations.length === 0 && <p>{t("Loading locations...")}</p>}
             </div>
           </div>
