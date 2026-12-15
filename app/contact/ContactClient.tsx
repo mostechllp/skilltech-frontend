@@ -26,12 +26,140 @@ function resolveMapEmbedSrc(embedInput?: string, address?: string, countryCode?:
   return DEFAULT_MAP_EMBED_URL;
 }
 
-function getGlobalOfficeVisual(countryName: string): { flag: string; image?: string } {
+type StaticBranchCard = {
+  id: number;
+  icon: string;
+  title: string;
+  address: string;
+  tel?: string;
+  mob?: string;
+  mobileDash?: string;
+  email: string;
+  workingHours?: string;
+  directionsUrl: string;
+  image?: string;
+};
+
+const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
+  {
+    id: 1,
+    icon: "store",
+    title: "Showroom",
+    address:
+      "Skill Mount Electronics Trading LLC P.O Box 381108, Shop No 28- 31, Mhd Al Dallal Building, Satellite Market, Naif, Deira, Dubai, UAE.",
+    tel: "+971 4 234 7770",
+    mob: "+971 55 1770360",
+    email: "info@skilltechonline.com",
+    workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
+    directionsUrl: "https://maps.google.com/?q=Skill+Mount+Electronics+Trading+LLC+Naif+Deira+Dubai",
+  },
+  {
+    id: 2,
+    icon: "store",
+    title: "LED TV Experience Centre",
+    address:
+      "Shop No. 36, Baghlaf Building, Satellite Market, Naif, Deira, Dubai - UAE",
+    tel: "+971 4 331 0016",
+    mob: "+971 50 194 8625",
+    email: "info@skilltechonline.com",
+    workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
+    directionsUrl: "https://maps.google.com/?q=Baghlaf+Building+Satellite+Market+Naif+Deira+Dubai",
+  },
+  {
+    id: 3,
+    icon: "building",
+    title: "Corporate Office",
+    address:
+      "Skill Tech Group of Companies Office# F03 Al Awadhi Building, Opp. New California Hotel, Dubai - UAE, PB No. 381108",
+    tel: "+971 4 399 2851",
+    mob: "+971 50 963 7077",
+    email: "info@skilltechonline.com",
+    workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
+    directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+  },
+  {
+    id: 4,
+    icon: "building",
+    title: "Administrative Office",
+    address:
+      "Skill Tech Group of Companies Office# F04 Al Awadhi Building, Opp. New California Hotel, Dubai - UAE, PB No. 381108",
+    mobileDash: "+971 52 703 4934 | +971 58 103 7980",
+    email: "info@skilltechonline.com",
+    workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
+    directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+  },
+  {
+    id: 5,
+    icon: "warehouse",
+    title: "Mounts & Carts Warehouse",
+    address: "WH#04 - Block A, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 6,
+    icon: "warehouse",
+    title: "LED TV Warehouse",
+    address: "WH#02 - Block A, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 7,
+    icon: "warehouse",
+    title: "AV Solutions Warehouse",
+    address: "WH#06 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 8,
+    icon: "warehouse",
+    title: "Customised Solution Centre Warehouse",
+    address: "WH#11 - Block C, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 9,
+    icon: "warehouse",
+    title: "AV & Accessories Warehouse",
+    address: "WH#03 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 10,
+    icon: "warehouse",
+    title: "CCTV Mounts Warehouse",
+    address: "WH#02 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+  {
+    id: 11,
+    icon: "warehouse",
+    title: "Digital Kiosk & Podium Warehouse",
+    address: "WH#07 - Block D, Aber Properties, Industrial Area 18, Sharjah - UAE",
+    tel: "+971 555 24 5540",
+    email: "info@skilltechonline.com",
+    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+  },
+];
+
+function getGlobalOfficeVisual(countryName: string): { flag: string; image?: string; gccCode?: string } {
   const lower = (countryName || "").toLowerCase();
-  if (lower.includes("oman")) return { flag: "/images/flags/om.svg", image: "/images/offices/oman.jpg" };
-  if (lower.includes("bahrain")) return { flag: "/images/flags/bh.svg", image: "/images/offices/bahrain.jpg" };
-  if (lower.includes("qatar")) return { flag: "/images/flags/qa.svg", image: "/images/offices/qatar.jpg" };
-  if (lower.includes("saudi")) return { flag: "/images/flags/sa.svg", image: "/images/offices/saudi-arabia.jpg" };
+  if (lower.includes("emirates") || lower === "uae") return { flag: "/images/flags/ae.svg", gccCode: "ae" };
+  if (lower.includes("oman")) return { flag: "/images/flags/om.svg", image: "/images/offices/oman.jpg", gccCode: "om" };
+  if (lower.includes("bahrain")) return { flag: "/images/flags/bh.svg", image: "/images/offices/bahrain.jpg", gccCode: "bh" };
+  if (lower.includes("qatar")) return { flag: "/images/flags/qa.svg", image: "/images/offices/qatar.jpg", gccCode: "qa" };
+  if (lower.includes("saudi")) return { flag: "/images/flags/sa.svg", image: "/images/offices/saudi-arabia.jpg", gccCode: "sa" };
   if (lower.includes("india")) return { flag: "/images/flags/in.svg", image: "/images/offices/india.jpg" };
   if (lower.includes("united kingdom") || lower === "uk") return { flag: "/images/flags/gb.svg", image: "/images/offices/uk.jpg" };
   if (lower.includes("china")) return { flag: "/images/flags/cn.svg", image: "/images/offices/china.jpg" };
@@ -42,7 +170,7 @@ function getGlobalOfficeVisual(countryName: string): { flag: string; image?: str
 export default function ContactClient() {
   const router = useRouter();
   const { language, t } = useLanguage();
-  const { country } = useCountry();
+  const { country, countries } = useCountry();
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -244,89 +372,78 @@ export default function ContactClient() {
 
           {/* CONTACT CARDS BELOW */}
           <h2 className="visually-hidden">{t("Our Branch Locations")}</h2>
-          <div className="row contact-cards mt-4">
-            {branchLocations.map((loc) => (
-              <div key={loc.id} className="col-md-4 mb-4">
-                <div className="contact-card h-100">
-                  <i className={`fa fa-${loc.icon || "store"}`}></i>
-                  <h2>
-                    {language === "ar" && loc.title_ar
-                      ? loc.title_ar
-                      : language === "hi"
-                      ? (loc.title_hi || t(loc.title))
-                      : language === "es"
-                      ? ((loc as any).title_es || t(loc.title))
-                      : language === "pt"
-                      ? ((loc as any).title_pt || t(loc.title))
-                      : language === "fr"
-                      ? ((loc as any).title_fr || t(loc.title))
-                      : language === "ru"
-                      ? ((loc as any).title_ru || t(loc.title))
-                      : loc.title}
-                  </h2>
-                  <p style={{ whiteSpace: "pre-line" }}>
-                    {language === "ar" && loc.address_ar
-                      ? loc.address_ar
-                      : language === "hi"
-                      ? (loc.address_hi || t(loc.address))
-                      : language === "es"
-                      ? ((loc as any).address_es || t(loc.address))
-                      : language === "pt"
-                      ? ((loc as any).address_pt || t(loc.address))
-                      : language === "fr"
-                      ? ((loc as any).address_fr || t(loc.address))
-                      : language === "ru"
-                      ? ((loc as any).address_ru || t(loc.address))
-                      : loc.address}
-                  </p>
-                  
-                  {(loc.tel1 || loc.tel2 || loc.email || (language === "ar" ? loc.working_hours_ar : loc.working_hours)) && (
+          <div className="branch-cards-grid mt-4">
+            {STATIC_BRANCH_CARDS.map((card) => (
+              <div key={card.id} className="branch-row-card">
+                <div className="branch-row-left">
+                  <div className="branch-row-icon">
+                    <i className={`fa fa-${card.icon}`}></i>
+                  </div>
+                  <h2 className="branch-row-title">{t(card.title)}</h2>
+                  <p className="branch-row-address">{card.address}</p>
+
+                  <div className="branch-row-meta">
+                    {(card.tel || card.mob) && (
+                      <p>
+                        {card.tel && (
+                          <>
+                            <strong>{t("Tel:")}</strong>{" "}
+                            <span dir="ltr" style={{ whiteSpace: "nowrap" }}>{card.tel}</span>
+                          </>
+                        )}
+                        {card.tel && card.mob && " | "}
+                        {card.mob && (
+                          <>
+                            <strong>{t("Mob:")}</strong>{" "}
+                            <span dir="ltr" style={{ whiteSpace: "nowrap" }}>{card.mob}</span>
+                          </>
+                        )}
+                      </p>
+                    )}
+
+                    {card.mobileDash && (
+                      <p>
+                        <strong>{t("Mobile:-")}</strong>{" "}
+                        <span dir="ltr">{card.mobileDash}</span>
+                      </p>
+                    )}
+
                     <p>
-                      {loc.tel1 && (
-                        <>
-                          <strong>{t("Tel:")}</strong>{" "}
-                          <span dir="ltr" style={{ whiteSpace: "nowrap" }}>{loc.tel1}</span>
-                        </>
-                      )}
-                      {loc.tel1 && loc.tel2 && " | "}
-                      {loc.tel2 && (
-                        <>
-                          <strong>{t("Mob:")}</strong>{" "}
-                          <span dir="ltr" style={{ whiteSpace: "nowrap" }}>{loc.tel2}</span>
-                        </>
-                      )}
-                      {(loc.tel1 || loc.tel2) && <br />}
-                      
-                      {loc.email && (
-                        <>
-                          <strong>{t("Email: ")}</strong>{loc.email} <br />
-                        </>
-                      )}
-                      
-                      {(language === "ar" ? loc.working_hours_ar : loc.working_hours) && (
-                        <>
-                          <br />
-                          <strong>{t("Working Hours:")}</strong>{" "}
-                          <span>
-                            {language === "ar"
-                              ? loc.working_hours_ar
-                              : language === "hi"
-                              ? (loc.working_hours_hi || t(loc.working_hours))
-                              : language === "es"
-                              ? ((loc as any).working_hours_es || t(loc.working_hours))
-                              : language === "pt"
-                              ? ((loc as any).working_hours_pt || t(loc.working_hours))
-                              : language === "fr"
-                              ? ((loc as any).working_hours_fr || t(loc.working_hours))
-                              : language === "ru"
-                              ? ((loc as any).working_hours_ru || t(loc.working_hours))
-                              : loc.working_hours}
-                          </span>
-                        </>
-                      )}
+                      <strong>{t("Email: ")}</strong>
+                      <a href={`mailto:${card.email}`}>{card.email}</a>
                     </p>
-                  )}
+
+                    {card.workingHours && (
+                      <p className="branch-row-hours">
+                        <strong>{t("Working Hours:")}</strong>{" "}
+                        <span>{t(card.workingHours)}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <a
+                    href={card.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="branch-directions-link"
+                  >
+                    <i className="fas fa-external-link-alt"></i>
+                    <span>{t("Get Directions")}</span>
+                  </a>
                 </div>
+
+                {card.image ? (
+                  <div className="branch-row-media">
+                    <img src={card.image} alt={card.title} loading="lazy" />
+                  </div>
+                ) : (
+                  <div
+                    className="branch-row-media branch-row-placeholder"
+                    aria-hidden="true"
+                  >
+                    <i className={`fa fa-${card.icon}`}></i>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -350,17 +467,13 @@ export default function ContactClient() {
             <div className="global-offices-stack">
               {locations.map((loc) => {
                 const visual = getGlobalOfficeVisual(loc.country);
+                const gccMatch = visual.gccCode
+                  ? countries.find((c) => c.code === visual.gccCode)
+                  : undefined;
+                const officePhone = loc.phone || gccMatch?.phone || gccMatch?.mobile || "";
                 const localizedCountry =
                   language === "ar" && loc.country_ar
                     ? loc.country_ar
-                    : language === "hi"
-                    ? loc.country_hi || t(loc.country)
-                    : language === "es"
-                    ? (loc as any).country_es || t(loc.country)
-                    : language === "pt"
-                    ? (loc as any).country_pt || t(loc.country)
-                    : language === "fr"
-                    ? (loc as any).country_fr || t(loc.country)
                     : loc.country;
 
                 return (
@@ -385,14 +498,22 @@ export default function ContactClient() {
                           : loc.address}
                       </p>
 
-                      {loc.email && (
-                        <a
-                          href={`mailto:${loc.email}`}
-                          className="global-office-row-email"
-                        >
-                          {loc.email}
-                        </a>
-                      )}
+                      <div className="global-office-row-meta">
+                        {officePhone && (
+                          <div className="global-office-meta-line">
+                            <strong>{language === "en" ? "Tel:-" : t("Tel:")}</strong>{" "}
+                            <a href={`tel:${officePhone.replace(/\s+/g, "")}`} dir="ltr">
+                              {officePhone}
+                            </a>
+                          </div>
+                        )}
+                        {loc.email && (
+                          <div className="global-office-meta-line">
+                            <strong>{language === "en" ? "Email:-" : t("Email:")}</strong>{" "}
+                            <a href={`mailto:${loc.email}`}>{loc.email}</a>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     {visual.image ? (
