@@ -8,7 +8,13 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   htmlLimitedBots: /Googlebot|Bingbot|Slackbot|Twitterbot|facebookexternalhit|Screaming Frog|AhrefsBot|SemrushBot|DotBot/i,
   async rewrites() {
-    const destination = isLocal
+    const envOrigin = process.env.NEXT_PUBLIC_API_URL
+      ?.trim()
+      .replace(/\/+$/, "")
+      .replace(/\/api$/, "");
+    const destination = envOrigin
+      ? `${envOrigin}/media/catalogue.pdf`
+      : isLocal
       ? "http://127.0.0.1:8000/media/catalogue.pdf"
       : "https://app.skilltechonline.com/media/catalogue.pdf";
     return [
@@ -347,6 +353,11 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'app.skilltechonline.com',
+        pathname: '/media/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api-test.skilltechonline.com',
         pathname: '/media/**',
       },
     ],
