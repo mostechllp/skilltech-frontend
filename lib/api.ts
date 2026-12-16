@@ -1,14 +1,23 @@
+const ENV_API_ORIGIN = process.env.NEXT_PUBLIC_API_URL
+  ?.trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
+
 const IS_PRODUCTION = typeof window !== 'undefined' 
   ? !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')
   : process.env.NODE_ENV === 'production';
 
-export const API_BASE_URL = IS_PRODUCTION 
-  ? "https://app.skilltechonline.com/api" 
-  : "http://127.0.0.1:8000/api";
+const DEFAULT_ORIGIN = IS_PRODUCTION
+  ? "https://app.skilltechonline.com"
+  : "http://127.0.0.1:8000";
 
-export const MEDIA_BASE_URL = IS_PRODUCTION 
-  ? "https://app.skilltechonline.com" 
-  : "http://127.0.0.1:8000/";
+const RESOLVED_ORIGIN = ENV_API_ORIGIN || DEFAULT_ORIGIN;
+
+export const API_BASE_URL = `${RESOLVED_ORIGIN}/api`;
+
+export const MEDIA_BASE_URL = IS_PRODUCTION || ENV_API_ORIGIN
+  ? RESOLVED_ORIGIN
+  : `${RESOLVED_ORIGIN}/`;
 
 export async function fetchMainCategories() {
   try {
