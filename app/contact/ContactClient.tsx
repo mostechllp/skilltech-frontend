@@ -51,7 +51,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     mob: "+971 55 1770360",
     email: "info@skilltechonline.com",
     workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
-    directionsUrl: "https://maps.google.com/?q=Skill+Mount+Electronics+Trading+LLC+Naif+Deira+Dubai",
+    directionsUrl: "https://maps.app.goo.gl/1Rgovp2X9Ji4THx26",
     image: "/images/branches/showroom.webp",
   },
   {
@@ -64,7 +64,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     mob: "+971 50 194 8625",
     email: "info@skilltechonline.com",
     workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
-    directionsUrl: "https://maps.google.com/?q=Baghlaf+Building+Satellite+Market+Naif+Deira+Dubai",
+    directionsUrl: "https://maps.app.goo.gl/eXikqooyJTF1jkM39",
     image: "/images/branches/led-tv-experience-centre.webp",
   },
   {
@@ -77,7 +77,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     mob: "+971 50 963 7077",
     email: "info@skilltechonline.com",
     workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
-    directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+    directionsUrl: "https://maps.app.goo.gl/aQG9LCSZ83uCLqS17",
     image: "/images/branches/corporate-office.webp",
   },
   {
@@ -89,7 +89,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     mobileDash: "+971 52 703 4934 | +971 58 103 7980",
     email: "info@skilltechonline.com",
     workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
-    directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+    directionsUrl: "https://maps.app.goo.gl/aQG9LCSZ83uCLqS17",
     image: "/images/branches/administrative-office.webp",
   },
   {
@@ -99,7 +99,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#04 - Block A, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/mounts-carts-warehouse.jpg",
   },
   {
@@ -109,7 +109,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#02 - Block A, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/led-tv-warehouse.webp",
   },
   {
@@ -119,7 +119,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#06 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/av-solutions-warehouse.webp",
   },
   {
@@ -129,7 +129,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#11 - Block C, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/customised-solution-warehouse.webp",
   },
   {
@@ -139,7 +139,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#03 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/av-accessories-warehouse.webp",
   },
   {
@@ -149,7 +149,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#02 - Block B, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/cctv-mounts-warehouse.webp",
   },
   {
@@ -159,7 +159,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     address: "WH#07 - Block D, Aber Properties, Industrial Area 18, Sharjah - UAE",
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
-    directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    directionsUrl: "https://maps.app.goo.gl/8PUa7oGGeycT5KvT8",
     image: "/images/branches/digital-kiosk-warehouse.webp",
   },
 ];
