@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { submitContactForm, fetchGlobalLocations, fetchBranchLocations } from "@/lib/api";
+import { submitContactForm, fetchGlobalLocations, fetchBranchLocations, MEDIA_BASE_URL } from "@/lib/api";
 import Captcha from "@/components/Captcha";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useCountry } from "@/lib/CountryContext";
@@ -52,6 +52,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     email: "info@skilltechonline.com",
     workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
     directionsUrl: "https://maps.google.com/?q=Skill+Mount+Electronics+Trading+LLC+Naif+Deira+Dubai",
+    image: "/images/branches/showroom.webp",
   },
   {
     id: 2,
@@ -64,6 +65,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     email: "info@skilltechonline.com",
     workingHours: "Monday to Saturday 09.00 AM to 10.00 PM | Sunday: Closed",
     directionsUrl: "https://maps.google.com/?q=Baghlaf+Building+Satellite+Market+Naif+Deira+Dubai",
+    image: "/images/branches/led-tv-experience-centre.webp",
   },
   {
     id: 3,
@@ -76,6 +78,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     email: "info@skilltechonline.com",
     workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
     directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+    image: "/images/branches/corporate-office.webp",
   },
   {
     id: 4,
@@ -87,6 +90,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     email: "info@skilltechonline.com",
     workingHours: "Monday to Friday 09.00 AM to 07.00 PM | Saturday & Sunday: Closed",
     directionsUrl: "https://maps.google.com/?q=Al+Awadhi+Building+Opp+New+California+Hotel+Dubai",
+    image: "/images/branches/administrative-office.webp",
   },
   {
     id: 5,
@@ -96,6 +100,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/mounts-carts-warehouse.jpg",
   },
   {
     id: 6,
@@ -105,6 +110,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/led-tv-warehouse.webp",
   },
   {
     id: 7,
@@ -114,6 +120,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/av-solutions-warehouse.webp",
   },
   {
     id: 8,
@@ -123,6 +130,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/customised-solution-warehouse.webp",
   },
   {
     id: 9,
@@ -132,6 +140,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/av-accessories-warehouse.webp",
   },
   {
     id: 10,
@@ -141,6 +150,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/cctv-mounts-warehouse.webp",
   },
   {
     id: 11,
@@ -150,6 +160,7 @@ const STATIC_BRANCH_CARDS: StaticBranchCard[] = [
     tel: "+971 555 24 5540",
     email: "info@skilltechonline.com",
     directionsUrl: "https://maps.google.com/?q=Aber+Properties+Industrial+Area+18+Sharjah+UAE",
+    image: "/images/branches/digital-kiosk-warehouse.webp",
   },
 ];
 
@@ -475,6 +486,12 @@ export default function ContactClient() {
                   language === "ar" && loc.country_ar
                     ? loc.country_ar
                     : loc.country;
+                const backendImage = loc.image
+                  ? loc.image.startsWith("http")
+                    ? loc.image
+                    : `${MEDIA_BASE_URL.replace(/\/+$/, "")}${loc.image.startsWith("/") ? "" : "/"}${loc.image}`
+                  : "";
+                const officeImage = backendImage || visual.image;
 
                 return (
                   <div key={loc.id} className="global-office-row-card">
@@ -516,10 +533,10 @@ export default function ContactClient() {
                       </div>
                     </div>
 
-                    {visual.image ? (
+                    {officeImage ? (
                       <div className="global-office-row-media">
                         <img
-                          src={visual.image}
+                          src={officeImage}
                           alt={`${loc.country} Office`}
                           loading="lazy"
                         />
