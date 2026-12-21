@@ -1,9 +1,10 @@
 "use client";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "@/components/Link";
 import { fetchGallery, fetchCategories, fetchPageBanner } from "@/lib/api";
 import { useLanguage } from "@/lib/LanguageContext";
+import OwlCarouselIsolator from "@/components/OwlCarouselIsolator";
 
 export default function GalleryClient() {
   const { t, language } = useLanguage();
@@ -41,69 +42,43 @@ export default function GalleryClient() {
     loadData();
   }, []);
 
+  const galleryOwlOptions = useMemo(
+    () => ({
+      rtl: language === "ar",
+      loop: categories.length > 5,
+      margin: 8,
+      stagePadding: 0,
+      items: 6,
+      autoplay: true,
+      autoplayTimeout: 2500,
+      autoplayHoverPause: true,
+      nav: false,
+      dots: false,
+      smartSpeed: 800,
+      responsive: {
+        0: { items: 3 },
+        460: { items: 3 },
+        576: { items: 3 },
+        656: { items: 3.5 },
+        768: { items: 5 },
+        992: { items: 6 },
+        1200: { items: 8 },
+      },
+    }),
+    [language, categories.length]
+  );
+
   useEffect(() => {
-    // jQuery / Owl Carousel Logic
-    let attempts = 0;
-    const maxAttempts = 50;
-
-    const initOwl = () => {
-      attempts++;
-      if (
-        typeof window !== "undefined" &&
-        window.$ &&
-        window.$.fn &&
-        window.$.fn.owlCarousel
-      ) {
-        const $ = window.$;
-
-        // Category Slider
-        var owl = $(".category-slider");
-        if (owl.length) {
-          if (owl.hasClass('owl-loaded')) {
-            owl.trigger('destroy.owl.carousel');
-            owl.removeClass('owl-loaded');
-            owl.find('.owl-stage-outer').children().unwrap();
-          }
-          owl.owlCarousel({
-            rtl: language === "ar",
-            loop: categories.length > 5,
-            margin: 8,
-            stagePadding: 0,
-            items: 6,
-            autoplay: true,
-            autoplayTimeout: 2500,
-            autoplayHoverPause: true,
-            nav: false,
-            dots: false,
-            smartSpeed: 800,
-            responsive: {
-              0: { items: 3 },
-              460: { items: 3 },
-              576: { items: 3 },
-              656: { items: 3.5 },
-              768: { items: 5 },
-              992: { items: 6 },
-              1200: { items: 8 },
-            },
-          });
-
-          $(".right-arrow").off("click").click(function () {
-            owl.trigger("next.owl.carousel");
-          });
-
-          $(".left-arrow").off("click").click(function () {
-            owl.trigger("prev.owl.carousel");
-          });
-        }
-      } else if (attempts < maxAttempts) {
-        setTimeout(initOwl, 100);
+    if (typeof window === "undefined" || !activeTab) return;
+    const items = document.querySelectorAll(".category-slider .item[data-gallery-slug]");
+    items.forEach((el) => {
+      if (el.getAttribute("data-gallery-slug") === activeTab) {
+        el.classList.add("active");
+      } else {
+        el.classList.remove("active");
       }
-    };
-
-    if (categories.length > 0) {
-        initOwl();
-    }
-  }, [categories, language]);
+    });
+  }, [activeTab, categories.length]);
 
   const filteredImages =
     activeTab === ""
@@ -191,7 +166,14 @@ export default function GalleryClient() {
             </div>
 
             {/* CATEGORY TABS - Matches Homepage Slider */}
-            <div className="owl-carousel owl-theme category-slider">
+            {categories.length > 0 && (
+              <OwlCarouselIsolator
+                className="owl-carousel owl-theme category-slider"
+                options={galleryOwlOptions}
+                prevSelector=".left-arrow"
+                nextSelector=".right-arrow"
+                depsKey={`${language}-${categories.length}`}
+              >
                 {categories.map((cat) => {
                       const catName =
                         language === "ar" && cat.name_ar
@@ -210,6 +192,7 @@ export default function GalleryClient() {
                       return (
                         <div 
                             key={cat.id}
+                            data-gallery-slug={cat.slug}
                             className={`item ${activeTab === cat.slug ? 'active' : ''}`}
                             onClick={() => setActiveTab(cat.slug)}
                             style={{ cursor: 'pointer' }}
@@ -227,7 +210,8 @@ export default function GalleryClient() {
                         </div>
                       );
                 })}
-            </div>
+              </OwlCarouselIsolator>
+            )}
 
             {/* GALLERY GRID */}
             <div className="gallery-wrapper">

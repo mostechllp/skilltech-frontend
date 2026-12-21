@@ -5,6 +5,7 @@ import { fetchSEO, MEDIA_BASE_URL } from "@/lib/api";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { translations } from "@/lib/translations";
+import PresenceWorldMap from "@/components/PresenceWorldMap";
 
 import { getServerLocale } from "@/lib/locale";
 
@@ -211,13 +212,8 @@ const About = async () => {
             </div>
 
             {/* Right Side */}
-            <div className="info-image">
-              <Image
-                src="/images/world-map.jpeg"
-                alt="Mounting Solutions"
-                width={450}
-                height={300}
-              />
+            <div className="info-image presence-map-wrap">
+              <PresenceWorldMap />
             </div>
 
             {/* Three Column Region Section */}

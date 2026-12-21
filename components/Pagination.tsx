@@ -50,6 +50,10 @@ export default function Pagination({ count, pageSize = 32 }: { count: number, pa
           ? `पृष्ठ ${currentPage} का ${totalPages}`
           : language === "es" || language === "pt"
           ? `Página ${currentPage} de ${totalPages}`
+          : language === "fr"
+          ? `Page ${currentPage} sur ${totalPages}`
+          : language === "ru"
+          ? `Страница ${currentPage} из ${totalPages}`
           : `Page ${currentPage} of ${totalPages}`
         }
       </span>

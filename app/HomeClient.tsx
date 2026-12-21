@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState, Fragment, useRef } from "react";
+import { useEffect, useState, Fragment, useRef, useMemo } from "react";
 import Link from "@/components/Link";
 import Image from "next/image";
 import ClientsSection from "@/components/ClientsSection";
 import ProductCard from "@/components/ProductCard";
 import StatsSection from "@/components/StatsSection";
+import OwlCarouselIsolator from "@/components/OwlCarouselIsolator";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Grid, Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
 
@@ -259,99 +260,49 @@ useEffect(() => {
     return item.button_text || "Explore";
   };
 
-  useEffect(() => {
-    // jQuery / Owl Carousel Logic
-    let attempts = 0;
-    const maxAttempts = 50;
+  const categoryOwlOptions = useMemo(
+    () => ({
+      rtl: language === "ar",
+      loop: categories.length > 5,
+      margin: 8,
+      stagePadding: 2,
+      items: 6,
+      autoplay: true,
+      autoplayTimeout: 2500,
+      autoplayHoverPause: true,
+      nav: false,
+      dots: false,
+      smartSpeed: 800,
+      responsive: {
+        0: { items: 3 },
+        576: { items: 3 },
+        768: { items: 5 },
+        992: { items: 6 },
+        1200: { items: 8 },
+      },
+    }),
+    [language, categories.length]
+  );
 
-    const initOwl = () => {
-      attempts++;
-      if (
-        typeof window !== "undefined" &&
-        window.$ &&
-        window.$.fn &&
-        window.$.fn.owlCarousel
-      ) {
-        const $ = window.$;
-
-        // Category Slider
-        var owl = $(".category-slider");
-        if (owl.length) {
-          if (owl.hasClass('owl-loaded')) {
-            owl.trigger('destroy.owl.carousel');
-            owl.removeClass('owl-loaded');
-            owl.find('.owl-stage-outer').children().unwrap();
-          }
-          owl.owlCarousel({
-            rtl: language === "ar",
-            loop: categories.length > 5,
-            margin: 8,
-            stagePadding: 2,
-            items: 6,
-            autoplay: true,
-            autoplayTimeout: 2500,
-            autoplayHoverPause: true,
-            nav: false,
-            dots: false,
-            smartSpeed: 800,
-            responsive: {
-              0: { items: 3 },
-              576: { items: 3 },
-              768: { items: 5 },
-              992: { items: 6 },
-              1200: { items: 8 },
-            },
-          });
-
-          $(".right-arrow").off("click").click(function () {
-            owl.trigger("next.owl.carousel");
-          });
-
-          $(".left-arrow").off("click").click(function () {
-            owl.trigger("prev.owl.carousel");
-          });
-        }
-
-        // Project Carousel
-        var projectOwl = $(".project-carousel");
-        if (projectOwl.length) {
-          if (projectOwl.hasClass('owl-loaded')) {
-            projectOwl.trigger('destroy.owl.carousel');
-            projectOwl.removeClass('owl-loaded');
-            projectOwl.find('.owl-stage-outer').children().unwrap();
-          }
-          projectOwl.owlCarousel({
-            rtl: language === "ar",
-            loop: true,
-            margin: 20,
-            nav: false,
-            dots: false,
-            autoplay: true,
-            autoplayTimeout: 4000,
-            smartSpeed: 800,
-            autoplayHoverPause: true,
-            responsive: {
-              0: { items: 1 },
-              768: { items: 2 },
-              992: { items: 3 },
-            },
-          });
-
-          $(".customNext").off("click").click(function () {
-            projectOwl.trigger("next.owl.carousel", [600]);
-          });
-
-          $(".customPrev").off("click").click(function () {
-            projectOwl.trigger("prev.owl.carousel", [600]);
-          });
-        }
-      } else if (attempts < maxAttempts) {
-        setTimeout(initOwl, 100);
-      }
-    };
-
-    initOwl();
-  }, [categories, projects, language]);
+  const projectOwlOptions = useMemo(
+    () => ({
+      rtl: language === "ar",
+      loop: true,
+      margin: 20,
+      nav: false,
+      dots: false,
+      autoplay: true,
+      autoplayTimeout: 4000,
+      smartSpeed: 800,
+      autoplayHoverPause: true,
+      responsive: {
+        0: { items: 1 },
+        768: { items: 2 },
+        992: { items: 3 },
+      },
+    }),
+    [language]
+  );
 
   return (
     <>
@@ -450,7 +401,13 @@ useEffect(() => {
               </div>
             </div>
 
-            <div className="owl-carousel owl-theme category-slider">
+            <OwlCarouselIsolator
+              className="owl-carousel owl-theme category-slider"
+              options={categoryOwlOptions}
+              prevSelector=".left-arrow"
+              nextSelector=".right-arrow"
+              depsKey={`${language}-${categories.length}`}
+            >
               {categories.map((cat: any) => (
                 <div key={cat.id} className="item">
                   <Link
@@ -479,7 +436,7 @@ useEffect(() => {
                 </div>
               ))}
               {categories.length === 0 && <p>{t("Loading categories...")}</p>}
-            </div>
+            </OwlCarouselIsolator>
           </div>
         </section>
       )}
@@ -1011,7 +968,13 @@ useEffect(() => {
                 </div>
               </div>
             </div>
-            <div className="owl-carousel project-carousel">
+            <OwlCarouselIsolator
+              className="owl-carousel project-carousel"
+              options={projectOwlOptions}
+              prevSelector=".customPrev"
+              nextSelector=".customNext"
+              depsKey={`${language}-${projects?.length || 0}`}
+            >
               {projects?.map((project: any) => (
                 <div key={project.id} className="project-card">
                   {project.image && (
@@ -1095,7 +1058,7 @@ useEffect(() => {
                 </div>
               ))}
               {projects?.length === 0 && <p>{t("No projects found.")}</p>}
-            </div>
+            </OwlCarouselIsolator>
           </div>
         </section>
       )}
